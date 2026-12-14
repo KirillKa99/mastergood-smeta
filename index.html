@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="description" content="Смета на демонтаж обоев с разбивкой по комнатам и общим итогом."><title>MasterGood — Смета по комнатам</title>
+<style>
+@font-face{font-family:Onest;src:url(assets/onest-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(assets/onest-cyrillic.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--paper:#f5f7fb;--surface:#fff;--ink:#142d44;--muted:#4f6277;--border:#dbe5ef;--field:#b7c8dc;--blue:#216de5;--deep:#1759c0;--tint:#e7f1fd;--err:#a62232;--night:#10283f;--sub:#c0d2e7;font:16px/1.45 Onest,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}button,input,textarea{font:inherit;color:inherit}button{background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;min-height:46px;padding:10px 16px;border-radius:20px;font-weight:670;transition:background .15s ease,transform .15s ease}button:active{transform:scale(.97)}button:disabled{opacity:.55;cursor:default}input,textarea{min-width:0;width:100%;border:1px solid var(--field);border-radius:14px;background:white;padding:10px 13px;font-weight:550;min-height:46px}input[aria-invalid=true]{border-color:var(--err)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #68a6ff;outline-offset:2px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}small,.hint{display:block;color:var(--muted);font-size:13px;font-weight:450}.layout{width:min(1120px,calc(100% - 48px));margin:auto}header{background:white;border-bottom:1px solid var(--border)}.row,.brand,.head,.item,.total,.service{display:flex;align-items:center;justify-content:space-between;gap:12px}.row{height:74px}.brand{justify-content:flex-start;font-weight:760;font-size:19px;line-height:1.15;letter-spacing:-.03em}.brand small{margin-top:3px;letter-spacing:0}.mark{display:grid;place-items:center;background:var(--blue);color:white;width:46px;height:46px;border-radius:14px}.mark svg{width:27px;height:27px}.city{font-size:15px;display:flex;align-items:center;gap:6px;color:var(--muted)}.city svg{width:18px}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px;padding:30px 0 26px}.photo{width:100%;height:clamp(170px,17vw,224px);object-fit:cover;object-position:50% 46%;border-radius:28px;border:1px solid #d5e5f6}h1{font-size:clamp(38px,4.7vw,64px);line-height:1.035;letter-spacing:-.05em;font-weight:760}h1 span{display:block;color:var(--deep)}.intro p{font-size:16px;color:var(--muted);margin-top:14px}
+.board{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(330px,1fr);gap:18px;align-items:start;padding-bottom:24px}.card{padding:26px;border-radius:28px;border:1px solid var(--border);background:white;min-width:0}h2{font-size:clamp(20px,2.1vw,25px);line-height:1.18;letter-spacing:-.035em;font-weight:710}.head{margin-bottom:20px}.tag{border-radius:10px;padding:6px 10px;background:var(--tint);color:var(--deep);font-size:15px;font-weight:680;white-space:nowrap}.labels,.room{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(90px,1fr) 44px;gap:10px;align-items:center}.labels{color:var(--muted);font-size:14px;margin-bottom:6px}.room+.room{margin-top:10px}.trash{padding:0;width:44px;color:var(--muted);border-radius:12px}.trash:hover{background:#ffedef;color:var(--err)}.trash:disabled{opacity:.3;background:transparent;color:var(--muted)}.add{background:var(--tint);color:var(--deep);margin-top:14px;width:100%}.add:hover{background:#d4e7fd}.hint{margin-top:14px}.hint.error{color:var(--err)}.discount{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink);font-size:15px;cursor:pointer}.discount input{width:20px;height:20px;min-height:20px;accent-color:var(--blue);flex:none}.dark{background:var(--night);color:white;border-color:transparent}.dark .head{margin-bottom:14px}.dark .head span{color:var(--sub);font-weight:580;font-size:15px;white-space:nowrap}.item{margin:9px 0;align-items:center;font-size:16px}.item small,.dark .hint{color:var(--sub)}.item>span{min-width:0;overflow-wrap:anywhere}.item b,.total b{font-weight:660;white-space:nowrap;font-variant-numeric:tabular-nums}.total{padding:14px 0;margin-top:14px;border-top:1px solid #395269;align-items:center;flex-wrap:wrap;font-size:15px}.total b{font-size:32px;line-height:1.12;letter-spacing:-.04em;font-weight:740}#copy{width:100%;background:var(--blue);color:white}#copy:hover{background:var(--deep)}#copy.done{background:#197259}.dark .hint{text-align:center;margin-top:10px}textarea{color:var(--ink);margin-top:14px;resize:vertical;min-height:155px;font-size:14px}.foot{color:var(--muted);font-size:13px;margin:0 auto 24px;text-align:center}[hidden]{display:none!important}
+@media(max-width:820px){.layout{max-width:570px;width:calc(100% - 28px)}.board{grid-template-columns:1fr;gap:12px;padding-bottom:10px}.intro{gap:12px;padding:18px 0;grid-template-columns:1.4fr 1fr}.intro p{display:none}.photo{border-radius:20px;height:105px;object-position:39% center}.card{padding:18px;border-radius:23px}.row{height:64px}.city{font-size:13px}.city svg{display:none}.mark{width:39px;height:39px;border-radius:12px}.brand{gap:8px;font-size:17px}.brand small{font-size:12px}.head{margin-bottom:12px}h1{font-size:clamp(26px,7vw,38px)}.tag{font-size:14px;padding:5px 8px}.labels,.room{grid-template-columns:minmax(0,1.4fr) minmax(108px,1fr) 40px;gap:8px}.trash{width:40px}.labels{font-size:13px}.room+.room{margin-top:8px}.add{margin-top:10px}.hint{margin-top:10px}.dark .head{margin-bottom:10px}.total{margin-top:10px;padding:10px 0 12px}.item{margin:6px 0;font-size:15px}.item small{display:inline;margin-left:8px}.total b{font-size:29px}input{padding:9px 11px}.photo{height:96px}.dark .hint{margin-top:8px}.foot{max-width:345px;padding:0 6px;margin-bottom:8px}}
+@media(max-width:365px){.layout{width:calc(100% - 20px)}.card{padding:14px}.head{gap:5px}h2{font-size:18px}.tag{font-size:13px}.city{font-size:12px}.labels,.room{gap:4px;grid-template-columns:minmax(0,1fr) 102px 39px}.item small{display:block;margin-left:0}.total b{font-size:25px}h1{font-size:24px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="layout row"><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="15" height="7" rx="2"/><path d="M17.5 6.5h2.2Q22 6.5 22 9V11Q22 13 20 13H11Q10 13 10 14v2"/><rect x="8" y="16" width="4" height="6" rx="1.5"/></svg></div><div>MasterGood<small>Малярные работы</small></div></div><div class="city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Санкт-Петербург</div></div></header>
+<main class="layout">
+<section class="intro"><div><h1>Смета <span>по комнатам</span></h1><p>Укажите площадь стен в каждом помещении без окон и дверей.</p></div><img class="photo" src="assets/paint.jpg" alt="Малярный валик с голубой краской"></section>
+<div class="board">
+<section class="card"><div class="head"><h2>Демонтаж обоев</h2><span class="tag">150 ₽/м²</span></div>
+<div class="labels"><span>Помещение</span><span>Стены, м²</span></div>
+<div id="rooms"></div>
+<button class="add" id="addRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить комнату</button>
+<p class="hint" id="hint">Пример площади стен без окон и дверей.</p>
+<label class="discount" hidden id="option"><input id="discount" type="checkbox"><span id="discountText"></span></label>
+</section>
+<section class="card dark" aria-labelledby="summaryTitle"><div class="head"><h2 id="summaryTitle">Общая смета</h2><span id="area"></span></div>
+<div id="lines"></div>
+<div class="total" aria-live="polite"><span>За работу</span><b id="total"></b></div>
+<button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 15q-2 0-2-2V6a3 3 0 0 1 3-3h7q2 0 2 2"/></svg><span id="caption" aria-live="polite">Скопировать смету</span></button>
+<textarea id="manual" hidden readonly aria-label="Смета для ручного копирования"></textarea>
+<p class="hint">Материалы в стоимость не входят.</p></section>
+</div><p class="foot">Точная смета после замера.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),price=150,rub=n=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(n)+' ₽',sqm=n=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(n)+' м²',hint=$('hint').textContent;
+let serial=0,estimate='',timer;
+function add(name,area){
+ const id=++serial,row=document.createElement('div');row.className='room';
+ row.innerHTML='<input autocomplete="off" maxlength="40" id="name'+id+'" placeholder="Комната" aria-label="Название помещения '+id+'"><input id="area'+id+'" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="м²" aria-label="Площадь стен '+id+'"><button class="trash" aria-label="Убрать комнату '+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13q0 2-2 2H9q-2 0-2-2L6 6M10 10v7m4-7v7"/></svg></button>';
+ $('rooms').append(row);$('name'+id).value=name;$('area'+id).value=area;
+ row.querySelector('button').onclick=()=>{row.remove();update();$('addRoom').focus({preventScroll:true})};
+ update()
+}
+function update(){
+ const rows=[...$('rooms').children],lines=[];let units=0,valid=true;
+ $('lines').replaceChildren();$('manual').hidden=true;$('copy').classList.remove('done');$('caption').textContent='Скопировать смету';
+ function item(label,detail,total){const div=document.createElement('div');div.className='item';const span=document.createElement('span'),sm=document.createElement('small'),sum=document.createElement('b');span.textContent=label;sm.textContent=detail;sum.textContent=total;span.append(sm);div.append(span,sum);$('lines').append(div)}
+ for(const row of rows){
+ const [title,size,remove]=row.children;remove.disabled=rows.length===1;
+ const name=title.value.trim(),v=size.value.trim().replace(',','.'),hundredths=Math.round(Number(v)*100),ok=/^\d{1,6}(\.\d{1,2})?$/.test(v)&&hundredths>0;
+ title.setAttribute('aria-invalid',String(!name));size.setAttribute('aria-invalid',String(!ok));if(!name||!ok)valid=false;
+ item(name||'Без названия',ok?sqm(hundredths/100):'',ok?rub(hundredths*price/100):'—');
+ if(!ok)continue;units+=hundredths;lines.push(name+' — '+sqm(hundredths/100)+' × '+price+' ₽/м² = '+rub(hundredths*price/100))
+ }
+ const rate=units>=100000?15:units>=30000?10:units>=10000?5:0;
+ $('option').hidden=!valid||!rate;if(!rate)$('discount').checked=false;
+ $('discountText').textContent='Учесть скидку за объём '+rate+'%';
+ const discount=$('discount').checked?Math.round(units*price*rate/100):0;
+ if(valid&&discount){item('Скидка '+rate+'%','','−'+rub(discount/100));lines.push('Скидка '+rate+'% — '+rub(discount/100))}
+ const total=rub((units*price-discount)/100);
+ $('hint').textContent=valid?hint:'Укажите название и площадь больше нуля. До двух знаков после запятой.';$('hint').classList.toggle('error',!valid);$('area').textContent=valid?sqm(units/100):'';$('total').textContent=valid?total:'—';$('copy').disabled=!valid;
+ estimate=['MasterGood. Демонтаж обоев',...lines,'Всего '+sqm(units/100)+', за работу '+total+'.','Без материалов. Итог после замера.'].join('\n')
+}
+$('addRoom').onclick=()=>{const n=$('rooms').children.length;add(n===1&&!Array.from($('rooms').children).some(r=>r.firstChild.value==='Гостиная')?'Гостиная':'Комната '+(serial+1),n===1?'30':'')};
+$('rooms').oninput=update;$('discount').onchange=update;
+$('copy').onclick=async()=>{
+ clearTimeout(timer);
+ let copied=false;
+ try{await navigator.clipboard.writeText(estimate);copied=true}catch{
+ $('manual').hidden=false;$('manual').value=estimate;$('manual').select();
+ try{copied=document.execCommand('copy')}catch{}
+ $('manual').hidden=copied
+ }
+ if(!copied){$('caption').textContent='Скопируйте текст ниже';return}
+ $('copy').classList.add('done');$('caption').textContent='Смета скопирована';timer=setTimeout(()=>{$('copy').classList.remove('done');$('caption').textContent='Скопировать смету'},3500)
+};
+add('Спальня','20');
+</script></body></html>
+
